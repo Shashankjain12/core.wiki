@@ -106,7 +106,7 @@ This will generate the website our website that is generated can be viewed in
     ```
     Then we need to archive those baseline directory which can be done by
     ```
-    share/python/py-rebase  archive -r --outdir Scenarios Scenario
+    python /core/share/python/bg-rebase.py  archive -r --outdir Scenarios Scenario
     ```
     Then saving that inside validation directory which is in same directory as core
     

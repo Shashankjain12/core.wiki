@@ -23,6 +23,7 @@
 4. Execute the Visual Studio targets 'docs-stage', 'docs-prepare', and 'docs-doxygen'.
 
 ## Building in Linux System 
+
 1. We need to install dependencies first for installing the depndencies we first need to ensure CMake is installed.
     For installing CMake 3.17.0 in our case
     ```
@@ -40,6 +41,7 @@
     wget https://www.codesynthesis.com/download/xsd/4.0/linux-gnu/x86_64/xsd_4.0.0-1_amd64.deb
     sudo dpkg -i xsd_4.0.0-1_amd64.deb
     ```
+
 2. After the dependencies are installed we need to build Biogears core
     ```
     cd /opt/biogears/
@@ -52,12 +54,14 @@
                  ..
     ninja scenario_driver
     ```
+
 3. Then turn ON certain flags to build website inside build/CMakeCache.txt file after building the core
     ```
     Biogears_BUILD_DOCUMENTATION:BOOL=ON
     Biogears_BUILD_WEBSITE:BOOL=ON
     Biogears_BUILD_JAVATOOLS:BOOL=ON
     ```
+
 4. So, in order to generate the website inside the build folder we need to run
     ```
     sudo ../gen-website 
@@ -73,6 +77,7 @@ This will generate the website our website that is generated can be viewed in
     /build/runtime/doc/output
     ```
 ### To Generate Plots 
+
 1. For cloning the baselines you can clone [Biogears Baselines](https://github.com/BioGearsEngine/Baselines) which consists of appropriate data to generate plots inside biogears directory
     ```
     mkdir validation
@@ -98,7 +103,8 @@ This will generate the website our website that is generated can be viewed in
     share/python/py-rebase  archive -r --outdir Scenarios Scenario
     ```
     Then saving that inside validation directory which is in same directory as core
-2. After generating all the baselines Run
+
+2. After generating all the baselines run
     ```
     sudo ../gen-website 
     ```

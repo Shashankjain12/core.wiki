@@ -67,13 +67,13 @@
 4. So, in order to generate the website inside the build folder we need to run
 
     ```
-    sudo ../gen-website 
+    ../gen-website 
     ```
     Or we can run targets manually by:- 
     ```
-    sudo ninja docs-prepare
-    sudo ninja docs-doxygen
-    sudo ninja docs-stage
+    cmake --build . --target docs-prepare
+    cmake --build . --target docs-doxygen
+    cmake --build . --target docs-stage
     ```
 This will generate the website our website that is generated can be viewed in 
     ```

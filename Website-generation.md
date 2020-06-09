@@ -1,16 +1,15 @@
-# Part 1: Dependencies
+# Dependencies
 
-1. [32 bit ghostscript](https://www.ghostscript.com/doc/9.23/Install.htm#Install_Windows)
+| Name | Version | Download|
+|------|---------|---------|
+| Ghostscript| 9.23| [ghostscript](https://www.ghostscript.com/doc/9.23/Install.htm#Install_Windows) |
+| Doxygen | 1.8.10 |[doxygen-1.8.10](http://www.doxygen.nl/manual/install.html)|
+| Graphviz| 2.38|[graphviz](https://bobswift.atlassian.net/wiki/spaces/GVIZ/pages/20971549/How+to+install+Graphviz+software)|
+| Miketex | 2.9.6610 |[Miketex (and all packages)](https://miktex.org/howto/install-miktex)|
+|Perl| 5.12.3 |[Perl](https://learn.perl.org/installing/windows.html)|
+| CMake | 3.17.3 |[CMake](https://cmake.org/download/)|
 
-2. [doxygen-1.8.10 (must be 1.8.10)](http://www.doxygen.nl/manual/install.html)
-
-3. [graphviz](https://bobswift.atlassian.net/wiki/spaces/GVIZ/pages/20971549/How+to+install+Graphviz+software)
-
-4. [Miketex (and all packages)](https://miktex.org/howto/install-miktex)
-
-5. [Perl](https://learn.perl.org/installing/windows.html)
-
-# Part 2: Steps
+# Steps For Building Using Visual Studio
 
 1. Checkout the current master branch of biogears
 
@@ -18,11 +17,11 @@
 
 * If they are not present, open CMake and ensure that the options to build Biogears_BUILD_JAVATOOLS and Biogears_BUILD_DOCUMENTATION are enabled, then configure and generate. After doing this visual studios should notify you that the solution has changed.
 
-3. Run cmd_bio several times with the arguments 'GENSTATES', 'VALIDATE all' (this one will likely take a few hours), 'GENTABLES'. You should know these have run correctly if the folder 'validation' inside of the 'runtime' folder has a number of newly generated tables inside of it.
+3. Run cmd_bio with the arguments 'GENSTATES', 'VALIDATE all' (this one will likely take a few hours), 'GENTABLES'. You should know these have run correctly if the folder 'validation' inside of the 'runtime' folder has a number of newly generated tables inside of it.
 
 4. Execute the Visual Studio targets 'docs-stage', 'docs-prepare', and 'docs-doxygen'.
 
-## Building in Linux System 
+# Steps For Building In Linux System 
 
 1. We need to install dependencies first for installing the depndencies we first need to ensure CMake is installed.
 
@@ -81,7 +80,7 @@ This will generate the website our website that is generated can be viewed in
     /build/runtime/doc/output
     ```
     
-### To Generate Plots 
+## To Generate Plots 
 
 1. For cloning the baselines you can clone [Biogears Baselines](https://github.com/BioGearsEngine/Baselines) which consists of appropriate data to generate plots inside biogears directory
 
@@ -94,7 +93,7 @@ This will generate the website our website that is generated can be viewed in
     ``` 
     For generating the baselines manually 
     ```
-    sudo ninja cmd_bio
+     cmake --build . --target cmd_bio
     ```
     Then we need to go to runtime dir 
     ```
@@ -110,16 +109,16 @@ This will generate the website our website that is generated can be viewed in
     ```
     Then saving that inside validation directory which is in same directory as core
     
-2. After generating all the baselines run
+2. After generating all the baselines run the following command from the build directory 
 
     ```
-    sudo ../gen-website 
+    ../gen-website 
     ```
-    Or we can run targets manually by:- 
+    Or we can run targets inside build directory manually by:- 
     ```
-    sudo ninja docs-prepare
-    sudo ninja docs-doxygen
-    sudo ninja docs-stage
+    cmake --build . --target docs-prepare
+    cmake --build . --target docs-doxygen
+    cmake --build . --target docs-stage
     ```
     This will generate the website our website that is generated can be viewed in 
     ```

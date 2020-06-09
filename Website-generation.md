@@ -74,6 +74,7 @@
     ```
     git clone https://github.com/BioGearsEngine/Baselines.git
     ``` 
+
 1. b. Alternatively, we can generate our baselines manually using the BioGears cmd_bio utility
     ```
      cmake --build . --target cmd_bio

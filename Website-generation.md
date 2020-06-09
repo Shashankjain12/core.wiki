@@ -23,9 +23,7 @@
 
 # Steps For Building In Linux System 
 
-1. We need to install dependencies first for installing the depndencies we first need to ensure CMake is installed.
-
-    For installing [CMake 3.17.0](https://cmake.org/download/) in our case
+1. Install BioGears dependencies, start with CMake.
     
     ```
     tar -xf cmake-3.17.0.tar.gz
@@ -34,7 +32,7 @@
     make -j4
     sudo make install
     ```
-    Certain requirements are needed:-
+    Install other BioGears requirements.
     ```
     sudo apt-get install libeigen3-dev
     sudo apt-get install liblog4cpp5-dev
@@ -43,7 +41,7 @@
     sudo dpkg -i xsd_4.0.0-1_amd64.deb
     ```
     
-2. After the dependencies are installed we need to build Biogears core
+2. After the dependencies are installed we need to build Biogears core.
 
     ```
     cd /opt/biogears/
@@ -57,32 +55,17 @@
     ninja scenario_driver
     ```
     
-3. Then turn ON certain flags to build website inside build/CMakeCache.txt file after building the core
+3. Turn ON the CMake flags corresponding to website generation.
 
     ```
     Biogears_BUILD_DOCUMENTATION:BOOL=ON
     Biogears_BUILD_WEBSITE:BOOL=ON
     Biogears_BUILD_JAVATOOLS:BOOL=ON
     ```
-4. So, in order to generate the website inside the build folder we need to run
-
-    ```
-    ../gen-website 
-    ```
-    Or we can run targets manually by:- 
-    ```
-    cmake --build . --target docs-prepare
-    cmake --build . --target docs-doxygen
-    cmake --build . --target docs-stage
-    ```
-This will generate the website our website that is generated can be viewed in 
-    ```
-    /build/runtime/doc/output
-    ```
     
-## To Generate Plots 
+## Generate Plots 
 
-1. For cloning the baselines you can clone [Biogears Baselines](https://github.com/BioGearsEngine/Baselines) which consists of appropriate data to generate plots inside biogears directory
+1. a. For cloning the baselines you can clone [Biogears Baselines](https://github.com/BioGearsEngine/Baselines) which consists of appropriate data to generate plots inside biogears directory
 
     ```
     mkdir validation
@@ -91,36 +74,30 @@ This will generate the website our website that is generated can be viewed in
     ```
     git clone https://github.com/BioGearsEngine/Baselines.git
     ``` 
-    For generating the baselines manually 
+1. b. Alternatively, we can generate our baselines manually using the BioGears cmd_bio utility
     ```
      cmake --build . --target cmd_bio
     ```
-    Then we need to go to runtime dir 
+    Then cd into your runtime directory and run cmd_bio three times, with the arguments 'GENSTATES', 'VALIDATE all' (this one will likely take a few hours), and 'GENTABLES'
     ```
     ../outputs/Release/bin/cmd_bio GENSTATES
-    ```
-    Then we need to Validate all data
-    ```
     ../outputs/Release/bin/cmd_bio VALIDATE all
+    ../outputs/Release/bin/cmd_bio GENTABLES
     ```
-    Then we need to archive those baseline directory which can be done by
+    Then use bg-rebase.py to archive the results in the baseline directory.
     ```
     python /core/share/python/bg-rebase.py  archive -r --outdir Scenarios Scenario
     ```
     Then saving that inside validation directory which is in same directory as core
     
-2. After generating all the baselines run the following command from the build directory 
+2. After generating or cloning the baselines,  you can manually run the following CMake targets out of the runtime directory.
 
-    ```
-    ../gen-website 
-    ```
-    Or we can run targets inside build directory manually by:- 
     ```
     cmake --build . --target docs-prepare
     cmake --build . --target docs-doxygen
     cmake --build . --target docs-stage
     ```
-    This will generate the website our website that is generated can be viewed in 
+    This will generate the website our website that is generated can be viewed in:
     ```
     /build/runtime/doc/output
     ```

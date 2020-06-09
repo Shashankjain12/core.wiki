@@ -65,17 +65,20 @@
     
 ## Generate Plots 
 
-1. a. For cloning the baselines you can clone [Biogears Baselines](https://github.com/BioGearsEngine/Baselines) which consists of appropriate data to generate plots inside biogears directory
+1. 
+    a. For cloning the baselines you can clone [Biogears Baselines](https://github.com/BioGearsEngine/Baselines) which consists of appropriate data to generate plots inside biogears directory
 
     ```
     mkdir validation
     ```
+    
     Inside validation folder paste Scenarios and UnitTests from cloned directory by runnning
+    
     ```
     git clone https://github.com/BioGearsEngine/Baselines.git
     ``` 
-
-1. b. Alternatively, we can generate our baselines manually using the BioGears cmd_bio utility
+    b. Alternatively, we can generate our baselines manually using the BioGears cmd_bio utility
+    
     ```
      cmake --build . --target cmd_bio
     ```

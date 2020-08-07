@@ -8,18 +8,21 @@
 | Miketex | 2.9.6610 |[Miketex (and all packages)](https://miktex.org/howto/install-miktex)|
 |Perl| 5.12.3 |[Perl](https://learn.perl.org/installing/windows.html)|
 | CMake | 3.17.3 |[CMake](https://cmake.org/download/)|
+| Python | 3.6+ | [Python](https://www.python.org/ftp/python/3.8.5/Python-3.8.5.tar.xz)|
 
 # Steps For Building Using Visual Studio
 
 1. Checkout the current master branch of biogears
 
-2. In the Solution Explorer in Visual Studio, search for either 'docs-stage', 'docs-prepare', or 'docs-doxygen'
+2. In the Solution Explorer in Visual Studio, search for either 'docs-stage-py', 'docs-prepare-py', or 'docs-doxygen-py'
 
-* If they are not present, open CMake and ensure that the options to build Biogears_BUILD_JAVATOOLS and Biogears_BUILD_DOCUMENTATION are enabled, then configure and generate. After doing this visual studios should notify you that the solution has changed.
+* If they are not present, open CMake and ensure that the options to build Biogears_Python_BUILD_WEBSITE, Biogears_BUILD_DOCUMENTATION, Biogears_WEBSITE_TOOLS are enabled, then configure and generate. After doing this visual studios should notify you that the solution has changed.
 
-3. Run cmd_bio with the arguments 'GENSTATES', 'VALIDATE all' (this one will likely take a few hours), 'GENTABLES'. You should know these have run correctly if the folder 'validation' inside of the 'runtime' folder has a number of newly generated tables inside of it.
+3. Run bg-cli with the arguments 'GENSTATES', 'VALIDATE all' (this one will likely take a few minutes), 'GENTABLES'. You should know these have run correctly if the folder 'validation' inside of the 'runtime' folder has a number of newly generated tables inside of it.
 
-4. Execute the Visual Studio targets 'docs-stage', 'docs-prepare', and 'docs-doxygen'.
+4. For installing the Python libraries to run the project create a virtual environment that will install required essential libraries with an essential version for you using 'venvcreate' target.
+
+5. Execute the Visual Studio targets 'docs-stage-py', 'docs-prepare-py', and 'docs-doxygen-py'.
 
 # Steps For Building In Linux System 
 
@@ -48,58 +51,54 @@
     git clone https://github.com/BioGearsEngine/core.git core
     cd core
     mkdir build; cd build
-    cmake -G "Ninja" -DCMAKE_INSTALL_PREFIX=/opt/biogears/usr \
-                 -DBiogears_BUILD_JAVATOOLS=OFF \
-                 -DBiogears_BUILD_HOWTOS=OFF \
-                 ..
-    ninja scenario_driver
+    cmake -G "Ninja" -DCMAKE_INSTALL_PREFIX=/opt/biogears/usr \ 
+    -DBiogears_Python_BUILD_WEBSITE=ON \
+    -DBiogears_BUILD_HOWTOS=OFF  -DBiogears_WEBSITE_TOOLS=ON  \
+    ..
+    ninja bg-scenario
     ```
     
 3. Turn ON the CMake flags corresponding to website generation.
 
     ```
     Biogears_BUILD_DOCUMENTATION:BOOL=ON
-    Biogears_BUILD_WEBSITE:BOOL=ON
-    Biogears_BUILD_JAVATOOLS:BOOL=ON
+    Biogears_Python_BUILD_WEBSITE:BOOL=ON
+    Biogears_WEBSITE_TOOLS:BOOL=ON
     ```
     
 ## Generate Plots 
 
-1. 
-    a. For cloning the baselines you can clone [Biogears Baselines](https://github.com/BioGearsEngine/Baselines) which consists of appropriate data to generate plots inside biogears directory
+1. a. For cloning the baselines you can clone [Biogears Baselines](https://github.com/BioGearsEngine/Baselines) which consists of appropriate data to generate plots inside biogears directory
 
     ```
     mkdir validation
     ```
-    
-    Inside validation folder paste Scenarios and UnitTests from cloned directory by runnning
-    
+    Inside validation folder paste Scenarios and UnitTests from a cloned directory by running
     ```
     git clone https://github.com/BioGearsEngine/Baselines.git
     ``` 
-    b. Alternatively, we can generate our baselines manually using the BioGears cmd_bio utility
-    
+1. b. Alternatively, we can generate our baselines manually using the BioGears bg-cli utility
     ```
-     cmake --build . --target cmd_bio
+     cmake --build . --target bg-cli
     ```
     Then cd into your runtime directory and run cmd_bio three times, with the arguments 'GENSTATES', 'VALIDATE all' (this one will likely take a few hours), and 'GENTABLES'
     ```
-    ../outputs/Release/bin/cmd_bio GENSTATES
-    ../outputs/Release/bin/cmd_bio VALIDATE all
-    ../outputs/Release/bin/cmd_bio GENTABLES
+    ../outputs/Release/bin/bg-cli GENSTATES
+    ../outputs/Release/bin/bg-cli VALIDATE all
+    ../outputs/Release/bin/bg-cli GENTABLES
     ```
     Then use bg-rebase.py to archive the results in the baseline directory.
     ```
     python /core/share/python/bg-rebase.py  archive -r --outdir Scenarios Scenario
     ```
-    Then saving that inside validation directory which is in same directory as core
+    Then saving that inside validation directory which is in the same directory as core
     
-2. After generating or cloning the baselines,  you can manually run the following CMake targets out of the runtime directory.
-
+2. After generating or cloning the baselines, run the following CMake targets out of your build directory.
     ```
-    cmake --build . --target docs-prepare
-    cmake --build . --target docs-doxygen
-    cmake --build . --target docs-stage
+    cmake --build . --target venvcreate
+    cmake --build . --target docs-prepare-py
+    cmake --build . --target docs-doxygen-py
+    cmake --build . --target docs-stage-py
     ```
     This will generate the website our website that is generated can be viewed in:
     ```
@@ -110,17 +109,10 @@
 
 1. If the in text citations aren't producing links, check the following things.
 
-* The Doxyfile in the directory from which "doxygen Doxyfile" is called (this should be biogears/core/build/runtime/doc/doxygen, however you can verify this by checking biogears/core/projects/java/biogears/CMakeLists.txt) has the variable CITE_BIB_FILES set to the name of the .bib file being used (BioGears.bib).
+* The Doxyfile in the directory from which "doxygen Doxyfile" is called (this should be biogears/core/build/runtime/doc/doxygen) has the variable CITE_BIB_FILES set to the name of the .bib file being used (BioGears.bib).
 
 * Additionally Bibtex and Perl must be in your path, you can verify that they are simply by entering "bibtex" and "perl --version"
 
 2. If the equations are not rendering correctly, check 'core/build/runtime/doc/doxygen/Doxyfile' and make sure that the setting 'USE_MATHJAX' is set to 'YES'.
 
-3. If while generating plots it's showing Exception in thread "main" java.awt.AWTError then we need to replace the following statement inside projects/java/biogears/CMakeLists.txt
-    ```
-    set (allocation_args "-Xms64M" "-Xmx1G" "-Xmn64M" "-Xss4m")
-    ```
-    By this statement
-    ``` 
-    set (allocation_args "-Xms64M" "-Xmx1G" "-Xmn64M" "-Xss4m" "-Djava.awt.headless=true") 
-    ```
+3. Doxygen 1.8.10 is required otherwise the Documentation won't be created with somewhat required functionality. 

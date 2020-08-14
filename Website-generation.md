@@ -116,3 +116,5 @@
 2. If the equations are not rendering correctly, check 'core/build/runtime/doc/doxygen/Doxyfile' and make sure that the setting 'USE_MATHJAX' is set to 'YES'.
 
 3. Doxygen 1.8.10 is required otherwise the Documentation won't be created with somewhat required functionality. 
+
+4. If we are getting the CMake Error Could NOT find Python3 (missing: Python3_EXECUTABLE Interpreter) try adding the architecture so that correct interpreter Architecture version could be identified which can be added by setting the flag ``` -A x64 ``` while building.

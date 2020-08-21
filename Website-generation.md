@@ -3,13 +3,15 @@
 | Name | Version | Download|
 |------|---------|---------|
 | Ghostscript| 9.23| [ghostscript](https://www.ghostscript.com/doc/9.23/Install.htm#Install_Windows) |
-| Doxygen | 1.8.10 |[doxygen-1.8.10](http://www.doxygen.nl/manual/install.html)|
+| Doxygen | 1.8.10 |[doxygen-1.8.10](https://sourceforge.net/projects/doxygen/files/rel-1.8.10/)|
 | Graphviz| 2.38|[graphviz](https://bobswift.atlassian.net/wiki/spaces/GVIZ/pages/20971549/How+to+install+Graphviz+software)|
 | Miketex | 2.9.6610 |[Miketex (and all packages)](https://miktex.org/howto/install-miktex)|
 |Perl| 5.12.3 |[Perl](https://learn.perl.org/installing/windows.html)|
 | CMake | 3.17.3 |[CMake](https://cmake.org/download/)|
 | Python | 3.6+ | [Python](https://www.python.org/ftp/python/3.8.5/Python-3.8.5.tar.xz)|
 
+Note:- Doxygen 1.8.10 is required for building of documentation.
+ 
 # Steps For Building Using Visual Studio
 
 1. Checkout the current master branch of biogears

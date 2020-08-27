@@ -92,7 +92,6 @@ Note:- Doxygen 1.8.10 is required for the building of documentation.
     
 2. After generating or cloning the baselines, run the following CMake targets out of your build directory.
     ```
-    cmake --build . --target venvcreate
     cmake --build . --target docs-prepare-py
     cmake --build . --target docs-doxygen-py
     cmake --build . --target docs-stage-py

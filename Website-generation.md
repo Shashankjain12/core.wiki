@@ -96,7 +96,11 @@ Note:- Doxygen 1.8.10 is required for the building of documentation.
     cmake --build . --target docs-doxygen-py
     cmake --build . --target docs-stage-py
     ```
-    This will generate the website our website that is generated can be viewed in:
+    Alternatively, instead of running all targets individually, we can directly run
+    ```
+    cmake --build . --target docs-stage-py
+    ```
+    This will run all of the necessary targets such as bg-cli,docs-prepare-py,docs-doxygen-py,docs-stage-py required for generating the website in one go and the generated website can be viewed at :-
     ```
     /build/runtime/doc/output
     ```

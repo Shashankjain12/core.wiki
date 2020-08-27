@@ -10,7 +10,7 @@
 | CMake | 3.17.3 |[CMake](https://cmake.org/download/)|
 | Python | 3.6+ | [Python](https://www.python.org/ftp/python/3.8.5/Python-3.8.5.tar.xz)|
 
-Note:- Doxygen 1.8.10 is required for building of documentation.
+Note:- Doxygen 1.8.10 is required for the building of documentation.
  
 # Steps For Building Using Visual Studio
 
@@ -18,7 +18,7 @@ Note:- Doxygen 1.8.10 is required for building of documentation.
 
 2. In the Solution Explorer in Visual Studio, search for either 'docs-stage-py', 'docs-prepare-py', or 'docs-doxygen-py'
 
-* If they are not present, open CMake and ensure that the options to build Biogears_Python_BUILD_WEBSITE, Biogears_BUILD_DOCUMENTATION, Biogears_WEBSITE_TOOLS are enabled, then configure and generate. After doing this visual studios should notify you that the solution has changed.
+* If they are not present, open CMake and ensure that the options to build Biogears_BUILD_WEBSITE are enabled, then configure and generate. After doing this visual studios should notify you that the solution has changed.
 
 3. Run bg-cli with the arguments 'GENSTATES', 'VALIDATE all' (this one will likely take a few minutes), 'GENTABLES'. You should know these have run correctly if the folder 'validation' inside of the 'runtime' folder has a number of newly generated tables inside of it.
 
@@ -53,19 +53,14 @@ Note:- Doxygen 1.8.10 is required for building of documentation.
     git clone https://github.com/BioGearsEngine/core.git core
     cd core
     mkdir build; cd build
-    cmake -G "Ninja" -DCMAKE_INSTALL_PREFIX=/opt/biogears/usr \ 
-    -DBiogears_Python_BUILD_WEBSITE=ON \
-    -DBiogears_BUILD_HOWTOS=OFF  -DBiogears_WEBSITE_TOOLS=ON  \
-    ..
+    cmake -G "Ninja" -DCMAKE_INSTALL_PREFIX=/opt/biogears/usr -DBiogears_BUILD_WEBSITE=ON ..
     ninja bg-scenario
     ```
     
 3. Turn ON the CMake flags corresponding to website generation.
 
     ```
-    Biogears_BUILD_DOCUMENTATION:BOOL=ON
-    Biogears_Python_BUILD_WEBSITE:BOOL=ON
-    Biogears_WEBSITE_TOOLS:BOOL=ON
+    Biogears_BUILD_WEBSITE:BOOL=ON
     ```
     
 ## Generate Plots 
@@ -119,4 +114,4 @@ Note:- Doxygen 1.8.10 is required for building of documentation.
 
 3. Doxygen 1.8.10 is required otherwise the Documentation won't be created with somewhat required functionality. 
 
-4. If we are getting the CMake Error Could NOT find Python3 (missing: Python3_EXECUTABLE Interpreter) try adding the architecture so that correct interpreter Architecture version could be identified which can be added by setting the flag ``` -A x64 ``` while building.
+4. If we are getting the CMake Error Could NOT find Python3 (missing: Python3_EXECUTABLE Interpreter) try adding the architecture so that the correct interpreter Architecture version could be identified which can be added by setting the flag ``` -A x64 ``` while building.
